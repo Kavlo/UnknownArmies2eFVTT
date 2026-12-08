@@ -1,0 +1,670 @@
+﻿<form class="{{cssClass}}" autocomplete="off">
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item active" data-tab="main">
+            {{localize "UA.Tabs.Main"}}
+        </a>
+
+        <a class="item" data-tab="items">
+            {{localize "UA.Tabs.Inventory"}}
+        </a>
+
+        <a class="item" data-tab="injuries">
+            {{localize "UA.Tabs.Injuries"}}
+        </a>
+
+        <a class="item" data-tab="magick">
+            {{localize "UA.Tabs.Magic"}}
+        </a>
+
+        <a class="item" data-tab="biography">
+            {{localize "UA.Tabs.Biography"}}
+        </a>
+    </nav>
+    <section class="sheet-body">
+        <div class="tab active" data-group="primary" data-tab="main">
+            <div class="top-block">
+                <div class="header-left">
+
+                    <header class="sheet-header">
+                        <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="100" width="100" />
+                        <h1><input name="name" type="text" value="{{actor.name}}" placeholder="YorName" /></h1>
+                    </header>
+
+                    <section class="sheet-body-first">
+
+                        <div class="HpAndArmor">
+                            <label>{{localize "UA.Hp"}}</label>
+                            <input type="number" name="system.maxhp" value="{{actor.system.maxhp}}" height="100" />
+                            <label>{{localize "UA.Walk" Steps=MoveMent}}</label>
+                            <label>{{localize "UA.Run"}}</label>
+                            <label>{{localize "UA.Helmet"}}</label>
+                            <input type="checkbox" name="system.equipedArmor.helmet" {{checked actor.system.equipedArmor.helmet}} />
+                            <label>{{localize "UA.Vessel"}}</label>
+                            <input type="checkbox" name="system.equipedArmor.vest" {{checked actor.system.equipedArmor.vest}} />
+                        </div>
+                        
+                        <div class="ClassBaseInformation">
+                            <input type="text" name="system.SchoolArchetype" value="{{actor.system.SchoolArchetype}}" />
+                            <input type="text" name="system.Obsession" value="{{actor.system.Obsession}}" />
+                            <input type="text" name="system.Taboo" value="{{actor.system.Taboo}}" />
+                        </div>
+
+                        <div class="ClassBaseInformationLabel">
+                            <label>{{localize "UA.Shool"}}</label>
+                            <label>{{localize "UA.Obsession"}}</label>
+                            <label>{{localize "UA.Taboo"}}</label>
+                        </div>
+
+                        <div class="Stimulus">
+                            <label>{{localize "UA.Stimulus.Rage"}}</label>
+                            <label>{{localize "UA.Stimulus.Fear"}}</label>
+                            <label>{{localize "UA.Stimulus.Noble"}}</label>
+
+                            <input type="text" name="system.Stimulus.Rage" value="{{actor.system.Stimulus.Rage}}"/>
+                            <input type="text" name="system.Stimulus.Fear" value="{{actor.system.Stimulus.Fear}}"/>
+                            <input type="text" name="system.Stimulus.Noble" value="{{actor.system.Stimulus.Noble}}"/>
+                        </div>
+
+                        <div class="PlayerInfo">
+                            <label style="font-size: 12px;">{{localize "UA.Main.Note1"}}</label>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="header-right">
+                    {{#if actor.flags.unknownarmies2e.healthy}}
+                        <img src="systems/unknownarmies2e/assets/BodyInjuries/body.jpg">
+                    {{/if}}
+                    {{#if actor.flags.unknownarmies2e.wounded}}
+                        <img src="systems/unknownarmies2e/assets/BodyInjuries/bodyharm.jpg">
+                    {{/if}}
+                    {{#if actor.flags.unknownarmies2e.needAmbulance}}
+                        <img src="systems/unknownarmies2e/assets/BodyInjuries/bodyExtraHarm.jpg">
+                    {{/if}}
+
+                    {{#if actor.system.equipedArmor.vest}}
+                    <img class="armorvest" src="systems/unknownarmies2e/assets/vest.png">
+                    {{/if}}
+
+                    {{#if actor.system.equipedArmor.helmet}}
+                    <img class="armorhelmet" src="systems/unknownarmies2e/assets/helmet.png">
+                    {{/if}}
+                </div>
+            </div>
+
+            <section class="second-half-body">
+
+                <div class="StressTracks">
+                    <div class="StressTrack">
+                        <div class="HeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Violence"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Violence.Hardened">    
+                            {{#each stressRange}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Violence.Hardened)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Hardened"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Violence.Failed">    
+                            {{#each stressRange2}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Violence.Failed)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Failed"}}</label>
+                        </div>
+                    </div>
+
+                    <div class="StressTrack">
+                        <div class="HeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Unnatural"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Unnatural.Hardened">    
+                            {{#each stressRange}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Unnatural.Hardened)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Hardened"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Unnatural.Failed">    
+                            {{#each stressRange2}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Unnatural.Failed)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Failed"}}</label>
+                        </div>
+                    </div>
+
+                    <div class="StressTrack">
+                        <div class="HeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Helpness"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Helpness.Hardened">    
+                            {{#each stressRange}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Helpness.Hardened)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Hardened"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Helpness.Failed">    
+                            {{#each stressRange2}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Helpness.Failed)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Failed"}}</label>
+                        </div>
+                    </div>
+
+                    <div class="StressTrack">
+                        <div class="HeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Isolation"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Isolation.Hardened">    
+                            {{#each stressRange}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Isolation.Hardened)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Hardened"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Isolation.Failed">    
+                            {{#each stressRange2}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Isolation.Failed)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Failed"}}</label>
+                        </div>
+                    </div>
+
+                    <div class="StressTrack">
+                        <div class="HeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Self"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Self.Hardened">    
+                            {{#each stressRange}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Self.Hardened)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Hardened"}}</label>
+                        </div>
+
+                        <div class="stress-track" data-path="system.Madness.Self.Failed">    
+                            {{#each stressRange2}}
+                                <div
+                                    class="stress-box {{#if (lte this ../actor.system.Madness.Self.Failed)}}filled{{/if}}"
+                                    data-value="{{this}}">
+                                </div>
+                            {{/each}}
+                        </div>
+
+                        <div class="SubHeaderStressTrack">
+                            <label>{{localize "UA.StressTrack.Failed"}}</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="PlayerInfo">
+                    <label style="font-size: 12px;">{{localize "UA.Main.Note2"}}</label>
+                    <label style="font-size: 12px;">{{localize "UA.Main.Note3"}}</label>
+                </div>
+
+                <div class="BaseCharacteristics">
+                    <label>{{localize "UA.Skills.Body"}}</label>
+                    <label>{{localize "UA.Skills.Speed"}}</label>
+                    <label>{{localize "UA.Skills.Mind"}}</label>
+                    <label>{{localize "UA.Skills.Soul"}}</label>
+
+                    <input type="number" class="BaseCharacteristicsInput" name="system.MainCharacteristics.body" value="{{actor.system.MainCharacteristics.body}}" data-type="body"/>
+                    <input type="number" class="BaseCharacteristicsInput" name="system.MainCharacteristics.speed" value="{{actor.system.MainCharacteristics.speed}}" data-type="speed"/>
+                    <input type="number" class="BaseCharacteristicsInput" name="system.MainCharacteristics.mind" value="{{actor.system.MainCharacteristics.mind}}" data-type="mind"/>
+                    <input type="number" class="BaseCharacteristicsInput" name="system.MainCharacteristics.soul" value="{{actor.system.MainCharacteristics.soul}}" data-type="soul"/>
+                </div>
+        
+                <div class="SkillsLabels">
+                    <label>{{localize "UA.Skills.BodySkills"}}</label>
+                    <label>%</label>
+                    <label>{{localize "UA.Skills.SpeedSkills"}}</label>
+                    <label>%</label>
+                    <label>{{localize "UA.Skills.MindSkills"}}</label>
+                    <label>%</label>
+                    <label>{{localize "UA.Skills.SoulSkills"}}</label>
+                    <label>%</label>
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="skill-column">
+                        {{#each bodySkills}}
+                            <div class="skill" data-item-id="{{this.id}}">
+                                <div class="skill_subtype_icon">
+                                    <img src="{{getSkillIcon this.system.subtype}}">
+                                </div>
+                                <input type="text" name="items.{{this.id}}.name" value="{{this.name}}"/>
+                                <input type="number" name="items.{{this.id}}.system.value" value="{{this.system.value}}"/>
+                                <div class="skill_special_icon">
+                                    <img src="{{getObsessionIcon this.system.obsession}}">
+                                </div>
+                            </div>
+                        {{/each}}
+                    </div>
+
+                    <div class="skill-column">
+                        {{#each speedSkills}}
+                            <div class="skill" data-item-id="{{this.id}}">
+                                <div class="skill_subtype_icon">
+                                    <img src="{{getSkillIcon this.system.subtype}}">
+                                </div>
+                                <input type="text" name="items.{{this.id}}.name" value="{{this.name}}"/>
+                                <input type="number" name="items.{{this.id}}.system.value" value="{{this.system.value}}"/>
+                                <div class="skill_special_icon">
+                                    <img src="{{getObsessionIcon this.system.obsession}}">
+                                </div>
+                            </div>
+                        {{/each}}
+                    </div>
+
+                    <div class="skill-column">
+                        {{#each mindSkills}}
+                            <div class="skill" data-item-id="{{this.id}}">
+                                <div class="skill_subtype_icon">
+                                    <img src="{{getSkillIcon this.system.subtype}}">
+                                </div>
+                                <input type="text" name="items.{{this.id}}.name" value="{{this.name}}"/>
+                                <input type="number" name="items.{{this.id}}.system.value" value="{{this.system.value}}"/>
+                                <div class="skill_special_icon">
+                                    <img src="{{getObsessionIcon this.system.obsession}}">
+                                </div>
+                            </div>
+                        {{/each}}
+                    </div>
+
+                    <div class="skill-column">
+                        {{#each soulSkills}}
+                            <div class="skill" data-item-id="{{this.id}}">
+                                <div class="skill_subtype_icon">
+                                    <img src="{{getSkillIcon this.system.subtype}}">
+                                </div>
+                                <input type="text" name="items.{{this.id}}.name" value="{{this.name}}"/>
+                                <input type="number" name="items.{{this.id}}.system.value" value="{{this.system.value}}"/>
+                                <div class="skill_special_icon">
+                                    <img src="{{getObsessionIcon this.system.obsession}}">
+                                </div>
+                            </div>
+                        {{/each}}
+                    </div>
+                </div>
+
+                <button type="button" class="add-skill">{{localize "UA.Skills.Button"}}</button>
+
+                <label>{{localize "UA.Main.Note4" count1=BaseCharacteristicsSummary count2=SkillSummary}}</label>
+
+                <div class="PlayerInfo">
+                    <label style="font-size: 12px;">{{localize "UA.Main.Note5"}}</label>
+                </div>
+
+            </section>
+        </div>
+
+        <div class="tab" data-group="primary" data-tab="items">
+            
+            <div class="PlayerInfo">
+                <label style="font-size: 12px;">*Shift+ЛКМ по оружию - снарядить оружие; Shift+ПКМ по оружию - удалить оружие; Аналогично для магазинов</label>
+            </div>
+
+            <div class="equipment-column">
+                <h3 class="equipment-title">Оружие ближнего боя</h3>
+
+                <div class="submeleeweapon-header">
+                    <div>Название</div>
+                    <div>Большое</div>
+                    <div>Острое</div>
+                    <div>Тяжёлое</div>
+                    <div>Урон</div>
+                </div>
+
+                {{#each meleeweapons}}
+                    <div class="melee {{#if this.system.equiped}}equipped{{/if}}" data-item-id="{{this.id}}">
+                        <input type="text" name="items.{{this.id}}.system.name" value="{{this.system.name}}"/>
+                        <label style="display:flex; align-items:center; gap:5px;">
+                            <input type="checkbox" name="items.{{this.id}}.system.big" id="toggle-big" {{checked this.system.big}}/>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px;">
+                            <input type="checkbox" name="items.{{this.id}}.system.sharp" id="toggle-sharp" {{checked this.system.sharp}}/>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px;">
+                            <input type="checkbox" name="items.{{this.id}}.system.heavy" id="toggle-heavy" {{checked this.system.heavy}}/>
+                        </label>
+                        <input type="number" value="{{this.system.damage}}" readonly/>
+                    </div>
+                {{/each}}
+
+                <button type="button" class="add-melee">Добавить оружие</button>
+
+                <div class="PlayerInfo">
+                    <label style="font-size: 12px;">*Если оружие имеет бонус +6 и выше, то успех с дублями наносит огнестрельный 
+                                                    урон вместо рукопашного</label>
+                </div>
+            </div>
+
+            <div class="equipment-column">
+                <h3 class="equipment-title">Огнестрельное оружие</h3>
+                    
+                <div class="subfirearmweapon-header">
+                    <div>Название</div>
+                    <div>Калибр</div>
+                    <div>Тип</div>
+                    <div>Пули</div>
+                    <div>ПулиМакс</div>
+                    <div>Урон</div>
+                </div>
+                    
+                {{#each firearmweapons}}
+                    <div class="firearmMain" data-item-id="{{this.id}}">
+                        <div class="firearm {{#if this.system.equiped}}equipped{{/if}}" data-item-id="{{this.id}}">
+                            <input type="text" name="items.{{this.id}}.system.name" value="{{this.system.name}}" />
+                            <div class="ua-autocomplete">
+                                <input type="text"
+                                       class="ua-autocomplete-input"
+                                       name="items.{{this.id}}.system.caliber"
+                                       value="{{this.system.caliber}}"
+                                       placeholder="Выберите калибр..."
+                                       autocomplete="off">
+
+                                <div class="ua-autocomplete-list"></div>
+                            </div>
+                            <select name="items.{{this.id}}.system.type">
+                                <option value="" {{#if (eq this.system.type "")}} selected{{/if}}>Выберите тип</option>
+                                <option value="handle" {{#if (eq this.system.type "handle")}} selected{{/if}}>самозарядное</option>
+                                <option value="semiautomatic" {{#if (eq this.system.type "semiautomatic")}} selected{{/if}}>полуавтомат</option>
+                                <option value="automatic" {{#if (eq this.system.type "automatic")}} selected{{/if}}>автомат</option>
+                            </select>
+                            <input type="number" name="items.{{this.id}}.system.magazineCurrent" value="{{this.system.magazineCurrent}}" />
+                            <input type="number" name="items.{{this.id}}.system.magazineMax" value="{{this.system.magazineMax}}" />
+                            <input type="number" name="items.{{this.id}}.system.damage" value="{{this.system.damage}}" />
+                        </div>
+                        <div class="firearmMagazines">
+                            <!-- МАГАЗИНЫ -->
+                            <div class="magazines" style="--magazine-rows: {{this.magazineRows}};">
+
+                                <button type="button" class="ReloadMag" name="{{this.id}}">Reload Mag</button>
+                                <button type="button" class="ReloadAll" name="{{this.id}}">Reload All</button>
+                                <button type="button" class="add-magazine" name="{{this.id}}">Add Mag</button>
+
+                                {{#if (eq this.WeaponType "Pistols")}}
+                                    {{#each this.magazines}}
+                                        <div class="magazine" data-magazine-id="{{this.id}}">
+                                            <img class="magazine-image {{#if this.Equipped}}equipped{{/if}}" name="{{this.id}}" src="systems/unknownarmies2e/assets/WeaponAmmo/Magazine{{this.Fullness}}.png">
+                                        </div>
+                                    {{/each}}
+                                {{/if}}
+
+                                {{#if (eq this.WeaponType "Rifle")}}
+                                    {{#each this.magazines}}
+                                        <div class="magazine" data-magazine-id="{{this.id}}">
+                                            <img class="magazine-image {{#if this.Equipped}}equipped{{/if}}" name="{{this.id}}" src="systems/unknownarmies2e/assets/WeaponAmmo/Magazine{{this.Fullness}}.png">
+                                        </div>
+                                    {{/each}}
+                                {{/if}}
+
+                                {{#if (eq this.WeaponType "Shotgun")}}
+                                    {{#if (lookup this.magazines 0)}}
+                                        {{#with (lookup this.magazines 0) as |magazine|}}
+                                            <div class="magazine" data-magazine-id="0">
+                                                <img class="magazine-image {{#if magazine.Equipped}}equipped{{/if}}" name="0" src="systems/unknownarmies2e/assets/WeaponAmmo/Magazine{{magazine.Fullness}}.png">
+                                            </div>
+                                        {{/with}}
+                                    {{/if}}
+                                    {{#if (lookup this.magazines 1)}}
+                                        <div class="magazine" data-magazine-id="1">
+                                            <img class="magazine-image" name="1" src="systems/unknownarmies2e/assets/WeaponAmmo/AmmoBox{{lookup (lookup this.magazines 1) "Fullness"}}.png">
+                                        </div>
+                                    {{/if}}
+                                {{/if}}
+                            </div>
+                        </div>
+                    </div>
+                {{/each}}
+
+                <button type="button" class="add-firearm">Добавить оружие</button>
+            </div>
+
+            <div class="equipment-column">
+                <h3 class="equipment-title">Артефакты</h3>
+
+                <div class="subartifact-header">
+                    <div>Название</div>
+                    <div>Мощь</div>
+                    <div>Заряды</div>
+                </div>
+
+                {{#each artifacts}}
+                    <div class="artifact" data-item-id="{{this.id}}">
+                        <input type="text" name="items.{{this.id}}.system.name" value="{{this.system.name}}"/>
+                        <input type="text" name="items.{{this.id}}.system.powerLevel" value="{{this.system.powerLevel}}"/>
+                        <input type="number" name="items.{{this.id}}.system.charges" value="{{this.system.charges}}"/>
+                    </div>
+                {{/each}}
+
+                <button type="button" class="add-artifact">Добавить артефакт</button>
+            </div>
+
+            <div class="inventory-column">
+                <h3 class="equipment-title">Инвентарь</h3>
+
+                <div class="subinventory-header">
+                    <div>На тебе</div>
+                    <div>Где-либо ещё</div>
+                </div>
+
+                <div class="InventoryList">
+                    <textarea class="inventory1" name="flags.unknownarmies2e.inventory1" rows="7">{{actor.flags.unknownarmies2e.inventory1}}</textarea>
+                    <textarea class="inventory2" name="flags.unknownarmies2e.inventory2" rows="7">{{actor.flags.unknownarmies2e.inventory2}}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab" data-group="primary"  data-tab="injuries">
+            <section class="injuries-grid">
+                
+                <div class="injury-column">
+                    <h2>Голова</h2>
+                    {{#each head}}
+                        <div class="injury-card">
+                            <input type="text" name="items.{{this.id}}.name" value="{{this.name}}" />
+
+                            {{#if (eq system.heaviness "Minor")}}
+                            <span>Тяжесть: Незначительная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Moderate")}}
+                            <span>Тяжесть: умеренная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Significant")}}
+                            <span>Тяжесть: Значимая</span>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+
+                <div class="injury-column">
+                    <h2>Рука Л.</h2>
+                    {{#each leftArm}}
+                        <div class="injury-card">
+                            <input type="text" name="items.{{this.id}}.name" value="{{this.name}}" />
+
+                            {{#if (eq system.heaviness "Minor")}}
+                            <span>Тяжесть: Незначительная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Moderate")}}
+                            <span>Тяжесть: умеренная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Significant")}}
+                            <span>Тяжесть: Значимая</span>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+
+                <div class="injury-column">
+                    <h2>Рука П.</h2>
+                    {{#each rightArm}}
+                        <div class="injury-card">
+                            <input type="text" name="items.{{this.id}}.name" value="{{this.name}}" />
+
+                            {{#if (eq system.heaviness "Minor")}}
+                            <span>Тяжесть: Незначительная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Moderate")}}
+                            <span>Тяжесть: умеренная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Significant")}}
+                            <span>Тяжесть: Значимая</span>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+
+                <div class="injury-column">
+                    <h2>Тело</h2>
+                    {{#each body}}
+                        <div class="injury-card">
+                            <input type="text" name="items.{{this.id}}.name" value="{{this.name}}" />
+
+                            {{#if (eq system.heaviness "Minor")}}
+                            <span>Тяжесть: Незначительная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Moderate")}}
+                            <span>Тяжесть: умеренная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Significant")}}
+                            <span>Тяжесть: Значимая</span>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+
+                <div class="injury-column">
+                    <h2>Нога Л.</h2>
+                    {{#each leftLeg}}
+                        <div class="injury-card">
+                            <input type="text" name="items.{{this.id}}.name" value="{{this.name}}" />
+
+                            {{#if (eq system.heaviness "Minor")}}
+                            <span>Тяжесть: Незначительная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Moderate")}}
+                            <span>Тяжесть: умеренная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Significant")}}
+                            <span>Тяжесть: Значимая</span>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+
+                <div class="injury-column">
+                    <h2>Нога П.</h2>
+                    {{#each rightLeg}}
+                        <div class="injury-card">
+                            <input type="text" name="items.{{this.id}}.name" value="{{this.name}}" />
+
+                            {{#if (eq system.heaviness "Minor")}}
+                            <span>Тяжесть: Незначительная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Moderate")}}
+                            <span>Тяжесть: умеренная</span>
+                            {{/if}}
+
+                            {{#if (eq system.heaviness "Significant")}}
+                            <span>Тяжесть: Значимая</span>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+
+            </section>
+        </div>
+
+        <div class="tab" data-group="primary"  data-tab="magick">
+
+            <h2>Что-то о м'агии</h2>
+
+        </div>
+
+        <div class="tab" data-group="primary" data-tab="biography">
+
+            <div class="ActorBiography">
+                <h2>Описание вашей личности</h2>
+                <textarea class="biography-text" name="system.Biography.Personality" rows="7">{{actor.system.Biography.Personality}}</textarea>
+                <h2>Событие познокомившее вас с магическим андеграундом</h2>
+                <textarea class="triggerevent-text" name="system.Biography.TriggerEvent" rows="7">{{actor.system.Biography.TriggerEvent}}</textarea>
+                <h2>Заметки</h2>
+                <textarea class="note-text" name="system.Biography.Notes" rows="9">{{actor.system.Biography.Notes}}</textarea>
+            </div>
+
+        </div>
+    </section>
+</form>

@@ -1,0 +1,292 @@
+﻿{
+  "Pistols": [
+    {
+      "caliber": ".22 long",
+      "damage": 30
+    },
+    {
+      "caliber": ".22 long rifle",
+      "damage": 35
+    },
+    {
+      "caliber": ".22 short",
+      "damage": 25
+    },
+    {
+      "caliber": ".32 ACP",
+      "damage": 40
+    },
+    {
+      "caliber": ".32 Colt New Police",
+      "damage": 40
+    },
+    {
+      "caliber": ".357 Magnum",
+      "damage": 60
+    },
+    {
+      "caliber": ".38 Colt New Police",
+      "damage": 50
+    },
+    {
+      "caliber": ".38 Special",
+      "damage": 50
+    },
+    {
+      "caliber": ".38 Super Auto",
+      "damage": 50
+    },
+    {
+      "caliber": ".380 ACP",
+      "damage": 50
+    },
+    {
+      "caliber": ".40 S&W",
+      "damage": 50
+    },
+    {
+      "caliber": ".41 Magnum",
+      "damage": 70
+    },
+    {
+      "caliber": ".44 Magnum",
+      "damage": 80
+    },
+    {
+      "caliber": ".44 Special",
+      "damage": 60
+    },
+    {
+      "caliber": ".45 ACP",
+      "damage": 60
+    },
+    {
+      "caliber": ".50 AE",
+      "damage": 95
+    },
+    {
+      "caliber": "7.62mm Type P",
+      "damage": 40
+    },
+    {
+      "caliber": "7.63mm Mauser",
+      "damage": 40
+    },
+    {
+      "caliber": "7.65mm Luger",
+      "damage": 40
+    },
+    {
+      "caliber": "9mm Largo",
+      "damage": 50
+    },
+    {
+      "caliber": "9mm Makarov",
+      "damage": 50
+    },
+    {
+      "caliber": "9mm Mauser",
+      "damage": 50
+    },
+    {
+      "caliber": "9mm Parabellum",
+      "damage": 50
+    },
+    {
+      "caliber": "9mm Steyr",
+      "damage": 50
+    },
+    {
+      "caliber": "10mm Auto",
+      "damage": 55
+    }
+  ],
+  "Rifle": [
+    {
+      "caliber": ".22 Hornet",
+      "damage": 50
+    },
+    {
+      "caliber": ".22 long",
+      "damage": 30
+    },
+    {
+      "caliber": ".22 long rifle",
+      "damage": 35
+    },
+    {
+      "caliber": ".22 short",
+      "damage": 25
+    },
+    {
+      "caliber": ".222 Remington",
+      "damage": 60
+    },
+    {
+      "caliber": ".243 Winchester",
+      "damage": 65
+    },
+    {
+      "caliber": ".25-06",
+      "damage": 65
+    },
+    {
+      "caliber": ".270 Winchester",
+      "damage": 80
+    },
+    {
+      "caliber": ".284 Winchester",
+      "damage": 80
+    },
+    {
+      "caliber": ".30 Carbine",
+      "damage": 60
+    },
+    {
+      "caliber": ".300 Weatherby Magnum",
+      "damage": 100
+    },
+    {
+      "caliber": ".300 Winchester Magnum",
+      "damage": 100
+    },
+    {
+      "caliber": ".30-06",
+      "damage": 80
+    },
+    {
+      "caliber": ".30-30",
+      "damage": 80
+    },
+    {
+      "caliber": ".303 British",
+      "damage": 80
+    },
+    {
+      "caliber": ".338 Winchester Magnum",
+      "damage": 100
+    },
+    {
+      "caliber": ".35 Remington",
+      "damage": 100
+    },
+    {
+      "caliber": ".358 Winchester",
+      "damage": 100
+    },
+    {
+      "caliber": ".444 Marlin",
+      "damage": 100
+    },
+    {
+      "caliber": ".50 M2",
+      "damage": 170
+    },
+    {
+      "caliber": "5.45mm M74",
+      "damage": 60
+    },
+    {
+      "caliber": "5.56mm NATO",
+      "damage": 60
+    },
+    {
+      "caliber": "6.5mm Mauser",
+      "damage": 75
+    },
+    {
+      "caliber": "7mm Mauser",
+      "damage": 80
+    },
+    {
+      "caliber": "7mm Remington Magunm",
+      "damage": 100
+    },
+    {
+      "caliber": "7.51mm M31",
+      "damage": 80
+    },
+    {
+      "caliber": "7.62mm M1943",
+      "damage": 60
+    },
+    {
+      "caliber": "7.62mm NATO",
+      "damage": 80
+    },
+    {
+      "caliber": "7.62mm Russian",
+      "damage": 80
+    },
+    {
+      "caliber": "7.92mm Mauser",
+      "damage": 80
+    },
+    {
+      "caliber": "12.7mm Soviet",
+      "damage": 170
+    },
+    {
+      "caliber": "14.5mm Soviet",
+      "damage": 180
+    }
+  ],
+  "Shotgun": [
+    {
+      "caliber": "10-gauge bul",
+      "damage": 85
+    },
+    {
+      "caliber": "10-gauge buc",
+      "damage": 130
+    },
+    {
+      "caliber": "12-gauge bul",
+      "damage": 80
+    },
+    {
+      "caliber": "12-gauge buc",
+      "damage": 120
+    },
+    {
+      "caliber": "12-gauge Magnum bul",
+      "damage": 110
+    },
+    {
+      "caliber": "12-gauge Magnum buc",
+      "damage": 130
+    },
+    {
+      "caliber": "16-gauge bul",
+      "damage": 75
+    },
+    {
+      "caliber": "16-gauge buc",
+      "damage": 70
+    },
+    {
+      "caliber": "20-gauge bul",
+      "damage": 70
+    },
+    {
+      "caliber": "20-gauge buc",
+      "damage": 60
+    },
+    {
+      "caliber": "20-gauge Magnum bul",
+      "damage": 90
+    },
+    {
+      "caliber": "20-gauge Magnum buc",
+      "damage": 60
+    },
+    {
+      "caliber": "28-gauge bul",
+      "damage": 64
+    },
+    {
+      "caliber": "28-gauge bul",
+      "damage": 45
+    }
+  ]
+}

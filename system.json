@@ -1,0 +1,59 @@
+{
+  "id": "unknownarmies2e",
+  "title": "Unknown Armies 2e",
+  "description": "An occult game about broken people conspiring to fix the world.",
+  "version": "0.9.1",
+  "compatibility": {
+    "minimum": 12.331,
+    "verified": "12.331"
+  },
+  "authors": [
+    {
+      "name": "Kavel Purenkov",
+      "email": "vognaporpochvy@gmail.com"
+    }
+  ],
+  "esmodules": [ "system.js" ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "Lang/ru.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "Lang/en.json"
+    }
+  ],
+  "socket": true,
+  "url": "",
+  "manifest": "",
+  "download": "",
+  "bugs": "",
+  "scripts": [],
+  "styles": [ "system.css", "styles/FightRollBox.css" ],
+  "packs": [],
+  "documentTypes": {
+    "Actor": {
+      "character": {}
+    },
+    "Item": {
+      "skill": {},
+      "meleeweapon": {},
+      "firearmweapon": {},
+      "artifact": {},
+      "inventory": {},
+      "injury": {},
+      "ritual": {},
+      "spell": {}
+    }
+  },
+  "initiative": "1d100",
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": null,
+  "secondaryTokenAttribute": null
+}

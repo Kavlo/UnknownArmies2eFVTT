@@ -1,0 +1,110 @@
+﻿<div class = "fightroll-box">
+	<div>
+		<label for="my-text">Your destiny chances</label>
+		<div style="display:flex; font-size:12px; text-align:right;">
+			<div style="width:1%;">1</div>
+			<div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
+			<div class="success-value" style="width:{{success}}%;">{{b1}}</div>
+			<div class="fail-value" style="width:{{ShiftLabel}}%;"></div>
+			<div style="width:1%;">100</div>
+		</div>
+
+		<div style="display:flex; width:100%; height:20px; border:1px solid #000;">
+			<div style="width:{{critSuccess}}%; background:#ffffff;"></div>
+			<div class="difficulty-bar" style="width:{{difficult}}%; background:#e74c3c;"></div>
+			<div class="success-bar" style="width:{{success}}%; background:#2ecc71;"></div>
+			<div class="fail-bar" style="width:{{fail}}%; background:#e74c3c;"></div>
+			<div style="width:{{critFail}}%; background:#000000;"></div>
+		</div>
+
+		<div style="display:flex; font-size:12px; text-align:center;">
+			<div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
+			<div class="success-bar" style="width:{{success}}%;">Great</div>
+			<div style="width:{{fail}}%;">Fail</div>
+		</div>
+		
+		<section class="BuffDebuffRow">
+			<div class="selectColoumn">
+				<select name="bodyPart" id="bodyPartSelect">
+					<option value="body">Тело</option>
+					<option value="head">Голова</option>
+					<option value="leftArm">Левая рука</option>
+					<option value="rightArm">Правая рука</option>
+					<option value="leftLeg">Левая нога</option>
+					<option value="rightLeg">Правая нога</option>
+				</select>
+			</div>
+			
+			<div class="shiftColoumn">
+				<label>Сдвиг</label>
+				<input type="number" name="shifty" value="{{shift}}"/>
+			</div>
+
+			<div class="difficultyColoumn">
+				<label>Сложность</label>
+				<input type="number" name="difficulty" value="{{difficult}}"/>
+			</div>
+		</section>
+		
+		<section class="FightFunc">
+			<div class="Feint">
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-feint"/>Финт
+				</label>
+			</div>
+
+			<div class="Concentration">
+				<label>Концентрация</label>
+				<select name="ConcStrength" id="ChooseConcentration">
+					<option value=0>Нет</option>
+					<option value=10>+10</option>
+					<option value=20>+20</option>
+					<option value=30>+30</option>
+				</select>
+			</div>
+
+			<div class="SuppressiveFire">
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-suppressive"/>
+					<label>Подавление</label>
+					<input type="number" name="SuppressiveBullets" value="{{SupBullets}}"/>
+				</label>
+			</div>
+		</section>
+
+		<section class="OtherFunc">
+			<div class="passionstate">
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-passion"/>Отдался страсти
+				</label>
+			</div>
+			
+			<div class="handthrow">
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+				</label>
+				<input type="number" name="handrolly" value="{{handroll}}"/>
+			</div>
+		</section>
+
+		<section class="BuffDebuffInfo">
+			<div class="mybuffs">
+				<label>Мои бафы</label>
+				{{#each MyActiveEffects}}
+				<div>
+					{{name}}: {{value}}
+				</div>
+				{{/each}}
+			</div>
+
+			<div class="enemybuffs">
+				<label>Его бафы</label>
+				{{#each EnemyActiveEffects}}
+				<div>
+					{{name}}: {{value}}
+				</div>
+				{{/each}}
+			</div>
+		</section>
+	</div>
+</div>

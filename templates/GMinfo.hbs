@@ -1,0 +1,63 @@
+﻿<table class="gm-monitor">
+
+    <thead>
+
+        <tr>
+
+            <th>Персонаж</th>
+
+            <th>Хп</th>
+
+            <th>Гнев</th>
+
+            <th>Страх</th>
+
+            <th>Добродетель</th>
+
+            <th>Жестокость</th>
+
+            <th>Сверхъестественное</th>
+
+            <th>Беспомощность</th>
+
+            <th>Изоляция</th>
+
+            <th>Самосознание</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {{#each actors}}
+
+        <tr data-actor-id="{{id}}">
+
+            <td>{{name}}</td>
+
+            <td>{{maxhp}}/{{hp}}</td>
+
+            <td>{{rage}}</td>
+
+            <td>{{fear}}</td>
+
+            <td>{{noble}}</td>
+
+            <td>{{ViolenceH}}/{{ViolenceF}}</td>
+
+            <td>{{UnnaturalH}}/{{UnnaturalF}}</td>
+
+            <td>{{HelpnessH}}/{{HelpnessF}}</td>
+
+            <td>{{IsolationH}}/{{IsolationF}}</td>
+
+            <td>{{SelfH}}/{{SelfF}}</td>
+
+        </tr>
+
+        {{/each}}
+
+    </tbody>
+
+</table>

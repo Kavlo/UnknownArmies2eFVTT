@@ -1,0 +1,456 @@
+﻿
+.mysystem.sheet.actor .sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.HpAndArmor {
+    display: grid;
+    grid-template-columns: 0.4fr 0.4fr 1fr 1.5fr 0.5fr 0.5fr 1fr 0.5fr;
+    grid-template-rows: auto auto;
+    justify-items: center; /* центр внутри каждой колонки */
+    gap: 4px 10px;
+    margin-top: 10px;
+}
+
+.ClassBaseInformation {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    justify-items: center; /* центр внутри каждой колонки */
+    gap: 4px 10px;
+    margin-top: 10px;
+}
+
+.ClassBaseInformationLabel {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    justify-items: center; /* центр внутри каждой колонки */
+    gap: 4px 10px;
+}
+
+.Stimulus {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 6px;
+    margin-top: 10px;
+}
+
+.Stimulus input {
+  text-align: center;
+}
+
+.Stimulus label:nth-child(1) { text-align:right }
+.Stimulus label:nth-child(2) { text-align:center }
+.Stimulus label:nth-child(3) { text-align:left }
+
+.BaseCharacteristics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: center; /* центр внутри каждой колонки */
+    gap: 4px 10px;
+    margin-top: 5px;
+}
+
+.BaseCharacteristics label {
+  text-align: center;
+  width: 60px;
+}
+
+.BaseCharacteristics input {
+  width: 60px;
+  text-align: center;
+}
+
+.SkillsLabels{
+	display: grid;
+	grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr 30px;
+	grid-template-rows: auto auto;
+	justify-items: center; /* центр внутри каждой колонки */
+	gap: 4px 10px;
+    margin-top: 5px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.skill {
+  border: 1px solid #777;
+  padding: 1px;
+  display: grid;
+
+  grid-template-columns: 25px 1fr 0.3fr 20px;
+  gap: 1px;
+
+  align-items: center;
+  justify-content: center;
+  /*align-items: center;*/
+}
+
+.skill-label {
+  display: block;
+  background: #ddd;
+  margin: 2px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.top-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.header-left {
+    flex: 1;
+}
+
+.header-right {
+    position: relative;
+
+    width: 220px;
+    min-width: 220px;
+}
+
+.header-right img {
+    width: 93%;
+    height: auto;
+
+    border: 1px solid #555;
+    border-radius: 6px;
+
+    object-fit: cover;
+}
+
+.header-right .armorvest {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 93%;
+    height: auto;
+    pointer-events: none;
+}
+
+.header-right .armorhelmet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 93%;
+    height: auto;
+    pointer-events: none;
+}
+
+.skill_subtype_icon img,
+.skill_special_icon img {
+    width: 25px;
+    height: 25px;
+
+    border: none;
+    object-fit: contain;
+}
+
+.sas {
+    flex: 1;
+}
+
+.HeaderStressTrack {
+    align-items: center;
+    text-align: center;
+
+    border: 1px solid #555;
+    padding: 4px;
+    margin: 4px 0;
+    border-radius: 4px;
+
+    margin-bottom: 10px;
+}
+
+.SubHeaderStressTrack{
+    margin-bottom: 10px;
+}
+
+.stress-track {
+    display: flex;
+    flex-wrap: wrap;
+    width: 102px; /* 5 квадратов + промежутки */
+    gap: 2px;
+}
+
+.stress-box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #444;
+    cursor: pointer;
+}
+
+.stress-box.filled {
+    background: #a00;
+}
+
+.StressTracks {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: center; /* центр внутри каждой колонки */
+    gap: 4px 10px;
+}
+
+/**/
+.injuries-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.injury-column {
+    border: 1px solid #666;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(0,0,0,0.05);
+}
+
+.injury-card {
+    border: 1px solid #999;
+    margin-bottom: 8px;
+    padding: 6px;
+    border-radius: 4px;
+    background: white;
+}
+
+/*--------------------------Вкладка items---------------------*/
+
+.equipment-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    border: 1px solid #666;
+    border-radius: 5px;
+    padding: 8px;
+    min-height: 150px;
+}
+
+.submeleeweapon-header {
+    display: grid;
+    grid-template-columns: 2.5fr 0.25fr 0.25fr 0.25fr 0.25fr;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.melee {
+    display: grid;
+    grid-template-columns: 2.5fr 0.25fr 0.25fr 0.25fr 0.25fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.subfirearmweapon-header {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 0.5fr 0.3fr 0.3fr 0.3fr;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.firearm {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 0.5fr 0.3fr 0.3fr 0.3fr;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.magazines {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    align-content: flex-start;
+
+    min-height: calc( var(--magazine-rows, 1) * 83px - 5px );
+}
+
+.magazine {
+    flex-shrink: 0;
+    width: 78px;
+    height: 78px;
+}
+
+.magazine-image {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+}
+
+.magazine-image.equipped {
+    background-color: yellow;
+}
+
+.add-magazine, .ReloadMag, .ReloadAll {
+    flex-shrink: 0;
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+}
+
+.subartifact-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.artifact {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.melee.equipped,
+.firearm.equipped{
+    background-color: yellow;
+}
+
+.inventory-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    border: 1px solid #666;
+    border-radius: 5px;
+    padding: 8px;
+    min-height: 150px;
+}
+
+.subinventory-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.InventoryList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.inventory1 {
+    resize: none; /* запрещает изменение размера */
+    box-sizing: border-box;
+}
+
+.inventory2 {
+    resize: none; /* запрещает изменение размера */
+    box-sizing: border-box;
+}
+
+.ua-autocomplete {
+    position: relative;
+    overflow: visible;
+    z-index: 100;
+}
+
+.ua-autocomplete:focus-within {
+    z-index: 10000;
+}
+
+.ua-autocomplete-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    background: var(--color-bg, #fff);
+    color: var(--color-text-dark-primary, #222);
+    border: 1px solid var(--color-border-light-primary, #777);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+    z-index: 10001;
+}
+
+.ua-autocomplete-option {
+    padding: 5px 8px;
+    cursor: pointer;
+}
+
+.ua-autocomplete-option:hover {
+    background: var(--color-hover, #ddd);
+}
+
+/*.inventoryItem {
+    display: grid;
+    grid-template-columns: 1fr 0.3fr;
+    align-items: center;
+    gap: 8px;
+}*/
+
+/*--------------------------Вкладка biography---------------------*/
+
+.biography-text {
+    resize: none; /* запрещает изменение размера */
+    box-sizing: border-box;
+}
+
+.triggerevent-text {
+    resize: none; /* запрещает изменение размера */
+    box-sizing: border-box;
+}
+
+.note-text {
+    resize: none; /* запрещает изменение размера */
+    box-sizing: border-box;
+}
+/*--------------------------Heal roll----------------*/
+
+.rolltypecheck {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+/*--------------------------Dice customization----------------*/
+
+.crit-absolute-success {
+    color: #ffffff;
+    /*text-shadow: 0 0 10px #00ffff;*/
+}
+
+.double-success {
+    color: #00ff88;
+}
+
+.success {
+    color: #02c946;
+}
+
+.partial {
+    color: #D6DE09;
+}
+
+.fail {
+    color: #ff0000;
+}
+
+.double-fail {
+    color: #6e1919;
+}
+
+.crit-absolute-fail {
+    color: #000000;
+    /*background: #ff0000;*/
+}

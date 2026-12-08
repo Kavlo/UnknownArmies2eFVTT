@@ -1,0 +1,61 @@
+﻿<div class = "initiativeroll-box">
+    <div style="display: flex; flex-direction: column; gap: 1px;">
+        <label for="my-text">Your destiny chances</label>
+        <div style="display:flex; font-size:12px; text-align:right;">
+            <div style="width:1%;">1</div>
+            <div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
+            <div class="success-value" style="width:{{success}}%;">{{b1}}</div>
+            <div class="partial-value" style="width:{{partial}}%;">{{b2}}</div>
+            <div class="fail-value" style="width:{{ShiftLabel}}%;"></div>
+            <div style="width:1%;">100</div>
+        </div>
+
+        <div style="display:flex; width:100%; height:20px; border:1px solid #000;">
+            <div style="width:{{critSuccess}}%; background:#ffffff;"></div>
+            <div class="difficulty-bar" style="width:{{difficult}}%; background:#e74c3c;"></div>
+            <div class="success-bar" style="width:{{success}}%; background:#2ecc71;"></div>
+            <div class="partial-bar" style="width:{{partial}}%; background:#f1c40f;"></div>
+            <div class="fail-bar" style="width:{{fail}}%; background:#e74c3c;"></div>
+            <div style="width:{{critFail}}%; background:#000000;"></div>
+        </div>
+
+        <div style="display:flex; font-size:12px; text-align:center;">
+            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
+            <div class="success-bar" style="width:{{success}}%;">Great</div>
+            <div class="partial-bar" style="width:{{partial}}%;">Maybe</div>
+            <div style="width:{{fail}}%;">Fail</div>
+        </div>
+
+		<section class="BuffDebuffRow">
+			<div class="selectColoumn">
+				<label>ъ</label>
+			</div>
+
+			<div class="shiftColoumn">
+				<label>Сдвиг</label>
+				<input type="number" name="shifty" value="{{shift}}"/>
+			</div>
+
+			<div class="difficultyColoumn">
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-takeskillinitiative" />Ин. по скилу = {{SkillVal}}
+				</label>
+			</div>
+		</section>
+
+		<section class="OtherFunc">
+			<div class="passionstate">
+				<label style="display:flex; align-items:center; gap:5px;">
+					ъ
+				</label>
+			</div>
+			
+			<div class="handthrow">
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+				</label>
+				<input type="number" name="handrolly" value="{{handroll}}"/>
+			</div>
+		</section>
+    </div>
+</div>
