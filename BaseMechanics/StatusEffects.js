@@ -1,4 +1,4 @@
-﻿export const UA2Effects = {
+export const UA2Effects = {
     dodge: {
         name: "Dodge",
         icon: "systems/unknownarmies2e/assets/StatusEffects/StatusDodge.png",
@@ -101,13 +101,13 @@ export function CollectEffects(token) {
         const battleFlags = combatant.getFlag(game.system.id, "battle");
         const ActiveEffects = [];
         //if (battleFlags.Feint.UnderFeint == true) ActiveEffects.push({name: "Финт", value: "Дубли гарантированы"});
-        if (battleFlags.Concentration.UnderConcentration == true) ActiveEffects.push({name: "Концентрация", value: battleFlags.Concentration.ConcPower, tokenId: battleFlags.Concentration.TokenId});
+        if (battleFlags.Concentration.UnderConcentration == true) ActiveEffects.push({name: game.i18n.localize("UA.StatusEffects.Concentration"), value: battleFlags.Concentration.ConcPower, tokenId: battleFlags.Concentration.TokenId});
         if (battleFlags.Suppression.UnderSuppression == true) {
             for (let i = 0; i < battleFlags.Suppression.SuppressionData.length; i++){
-                ActiveEffects.push({name: "Подавление", value: battleFlags.Suppression.SuppressionData[i].value});
+                ActiveEffects.push({name: game.i18n.localize("UA.StatusEffects.Suppression"), value: battleFlags.Suppression.SuppressionData[i].value});
             }
         }
-        if (battleFlags.Cover.UnderCover == true) ActiveEffects.push({name: "Укрытие", value: battleFlags.Cover.CoverVal});
+        if (battleFlags.Cover.UnderCover == true) ActiveEffects.push({name: game.i18n.localize("UA.StatusEffects.Cover"), value: battleFlags.Cover.CoverVal});
 
         return ActiveEffects
     }

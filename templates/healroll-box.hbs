@@ -1,6 +1,6 @@
 ﻿<div class = "skillroll-box">
     <div style="display: flex; flex-direction: column; gap: 1px;">
-        <label for="my-text">Your destiny chances</label>
+		<label for="my-text">{{localize "UA.Roll.BarTitle"}}</label>
         <div style="display:flex; font-size:12px; text-align:right;">
             <div style="width:1%;">1</div>
             <div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
@@ -20,21 +20,23 @@
         </div>
 
         <div style="display:flex; font-size:12px; text-align:center;">
-            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
-            <div class="success-bar" style="width:{{success}}%;">Great</div>
-            <div class="partial-bar" style="width:{{partial}}%;">Maybe</div>
-            <div style="width:{{fail}}%;">Fail</div>
+            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">{{localize "UA.Roll.Fail"}}</div>    
+            <div class="success-bar" style="width:{{success}}%;">{{localize "UA.Roll.Great"}}</div>
+            <div class="partial-bar" style="width:{{partial}}%;">{{localize "UA.Roll.Maybe"}}</div>
+            <div style="width:{{fail}}%;">{{localize "UA.Roll.Fail"}}</div>
         </div>
 		
 		<section class="rolltypecheck">
 			<label style="display:flex; align-items:center; gap:5px;">
-				<input type="checkbox" id="toggle-firstAid"/>Первая помощь
+				<input type="checkbox" id="toggle-firstAid"/>{{localize "UA.HealRoll.FirstAid"}}
 			</label>
+			{{#if HomeBrewRules}}
+				<label style="display:flex; align-items:center; gap:5px;">
+					<input type="checkbox" id="toggle-firstAidQualified" checked="checked"/>{{localize "UA.HealRoll.Qualified"}}
+				</label>
+			{{/if}}
 			<label style="display:flex; align-items:center; gap:5px;">
-                <input type="checkbox" id="toggle-firstAidQualified" checked="checked"/>Квалифицированная ПП
-            </label>
-			<label style="display:flex; align-items:center; gap:5px;">
-				<input type="checkbox" id="toggle-aidHospital"/>Качественное лечение
+				<input type="checkbox" id="toggle-aidHospital"/>{{localize "UA.HealRoll.Hospital"}}
 			</label>
 		</section>
 		
@@ -42,7 +44,7 @@
 			<section class="healselect">
 				<select name="HealInjury" id="HealInjurySelect">
 
-					<option value="">-- Выберите травму --</option>
+					<option value="">{{localize "UA.HealRoll.InjuryChoose"}}</option>
 
 					{{#each InjuriItems}}
 					<option
@@ -60,7 +62,7 @@
 			</section>
 			
 			<div class="shiftColoumn">
-				<label>Сдвиг</label>
+				<label>{{localize "UA.Roll.Shift"}}</label>
 				<input type="number" name="shifty" value="{{shift}}"/>
 			</div>
 
@@ -72,13 +74,13 @@
 		<section class="OtherFunc">
 			<div class="passionstate">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-passion"/>Отдался страсти
+					<input type="checkbox" id="toggle-passion"/>{{localize "UA.Roll.PassionCheck"}}
 				</label>
 			</div>
 
 			<div class="handthrow">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+					<input type="checkbox" id="toggle-handroll"/>{{localize "UA.Roll.HandRoll"}}
 				</label>
 				<input type="number" name="handrolly" value="{{handroll}}"/>
 			</div>

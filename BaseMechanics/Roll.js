@@ -135,31 +135,31 @@ export function MakeDecision(DiceVal, doubledice, GreatCheck, ctx) {
 
     switch (decision){
         case 1:
-            resultType = "Абсолютный критический успех!";
+            resultType = game.i18n.localize("UA.Rolljs.Crit");
             cssClass = "crit-absolute-success";
             break;
         case 2:
-            resultType = "Успех с дублем";
+            resultType = game.i18n.localize("UA.Rolljs.DSuccess");
             cssClass = "double-success";
             break;
         case 3:
-            resultType = "Успех!";
+            resultType = game.i18n.localize("UA.Rolljs.Success");
             cssClass = "success";
             break;
         case 4:
-            resultType = "Сомнительно, но...";
+            resultType = game.i18n.localize("UA.Rolljs.Partial");
             cssClass = "partial";
             break;
         case 5:
-            resultType = "Провал!";
+            resultType = game.i18n.localize("UA.Rolljs.Fail");
             cssClass = "fail";
             break;
         case 6:
-            resultType = "Провал с дублем!";
+            resultType = game.i18n.localize("UA.Rolljs.DFail");
             cssClass = "double-fail";
             break;
         case 7:
-            resultType = "Абсолютный критический провал!";
+            resultType = game.i18n.localize("UA.Rolljs.CritFail");
             cssClass = "crit-absolute-fail";
             break;
     }

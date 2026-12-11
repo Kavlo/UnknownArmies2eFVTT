@@ -1,6 +1,6 @@
 ﻿<div class = "characteristicroll-box">
 	<div>
-		<label for="my-text">Your destiny chances</label>
+		<label for="my-text">{{localize "UA.Roll.BarTitle"}}</label>
 		<div style="display:flex; font-size:12px; text-align:right;">
 			<div style="width:1%;">1</div>
 			<div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
@@ -18,9 +18,9 @@
 		</div>
 
 		<div style="display:flex; font-size:12px; text-align:center;">
-			<div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
-			<div class="success-bar" style="width:{{success}}%;">Great</div>
-			<div style="width:{{fail}}%;">Fail</div>
+			<div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">{{localize "UA.Roll.Fail"}}</div>    
+			<div class="success-bar" style="width:{{success}}%;">{{localize "UA.Roll.Great"}}</div>
+			<div style="width:{{fail}}%;">{{localize "UA.Roll.Fail"}}</div>
 		</div>
 		
 		<section class="BuffDebuffRow">
@@ -29,12 +29,12 @@
 			</div>
 			
 			<div class="shiftColoumn">
-				<label>Сдвиг</label>
+				<label>{{localize "UA.Roll.Shift"}}</label>
 				<input type="number" name="shifty" value="{{shift}}"/>
 			</div>
 
 			<div class="difficultyColoumn">
-				<label>Сложность</label>
+				<label>{{localize "UA.Roll.Difficult"}}</label>
 				<input type="number" name="difficulty" value="{{difficult}}"/>
 			</div>
 		</section>
@@ -42,13 +42,13 @@
 		<section class="OtherFunc">
 			<div class="passionstate">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-passion"/>Отдался страсти
+					<input type="checkbox" id="toggle-passion" />{{localize "UA.Roll.PassionCheck"}}
 				</label>
 			</div>
 			
 			<div class="handthrow">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+					<input type="checkbox" id="toggle-handroll" />{{localize "UA.Roll.HandRoll"}}
 				</label>
 				<input type="number" name="handrolly" value="{{handroll}}"/>
 			</div>

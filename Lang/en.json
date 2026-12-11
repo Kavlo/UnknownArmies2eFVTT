@@ -20,7 +20,7 @@
   "UA.StressTrack.Hardened": "Hardened",
   "UA.StressTrack.Failed": "Failed",
   "UA.Main.Note2": "*You are a SOCIOPATH if you have 10 hardened notches in two or more tracks, or the total number of hardened notches is 35 or more.",
-  "UA.Main.Note3": "*A sociopath does not use their passions and cannot use the incarnation skill.",
+  "UA.Main.Note3": "A sociopath does not use their passions and cannot use the incarnation skill.",
   "UA.Skills.Body": "Body",
   "UA.Skills.Speed": "Speed",
   "UA.Skills.Mind": "Mind",
@@ -64,6 +64,7 @@
   "UA.Artifact.Name": "Name",
   "UA.Artifact.Power": "Power",
   "UA.Artifact.Charges": "Charges",
+  "UA.Artifact.Button": "Add artifact",
   "UA.Inventory.Title": "Inventory",
   "UA.Inventory.OnYou": "On you",
   "UA.Inventory.InOtherOlace": "Somewhere else",
@@ -80,20 +81,22 @@
   "UA.Injuries.WoundSignificant": "Severity: Significant",
 
   "UA.Tabs.Magic": "M'AGIC",
+  "UA.Magic.Title": "Something about M'agic",
 
   "UA.Tabs.Biography": "BIOGRAPHY",
   "UA.Biography.Personality": "Description of your personality",
   "UA.Biography.MagickEvent": "The event that introduced you to the magical underground",
   "UA.Biography.Notes": "Notes",
 
+  "UA.Roll.BarTitle": "Your chances",
   "UA.Roll.Great": "Success",
   "UA.Roll.Maybe": "Doubtful, but",
-  "UA.Roll.Fail": "Failure",
+  "UA.Roll.Fail": "Fail",
   "UA.Roll.Shift": "Shift",
   "UA.Roll.Difficult": "Difficulty",
   "UA.Roll.PassionCheck": "Give in to passion",
   "UA.Roll.HandRoll": "Manual roll",
-  "UA.Roll.DifficultType": "Check type",
+  "UA.Roll.DifficultType.Base": "Check type",
   "UA.Roll.DifficultType.Minor": "Minor",
   "UA.Roll.DifficultType.Significant": "Significant",
   "UA.Roll.DifficultType.Major": "Stressful",
@@ -142,7 +145,7 @@
   "UA.ItemTab.UInotif3": "Failed to load caliber list",
 
   "UA.DamageControl.InjuryInf": "write something",
-  "UA.DamageControl.ChooseTarget": "Select a target. Hover the mouse and press T (Latin)",
+  "UA.DamageControl.ChooseTarget": "Select a target. Hover the mouse and press T",
 
   "UA.Rolljs.Crit": "Absolute critical success!",
   "UA.Rolljs.DSuccess": "Success with doubles!",
@@ -168,7 +171,12 @@
 
   "UA.HealRollD.InjuryCheck": "No injury selected or such injury does not exist",
 
-  "UA.ObsessionD.title": "Choose dice",
+  "UA.GMComm.title": "GM Commands",
 
-  "UA.GMComm.title": "GM Commands"
+  "UA.Settings.HomeBrewRule.Name": "Homebrew rules",
+  "UA.Settings.HomeBrewRule.Hint": "Activate the rules created by the developer for their game, which supplement the edition's rules",
+  "UA.Settings.FirstWoundPenalty.Name": "First wound treshold (%)",
+  "UA.Settings.FirstWoundPenalty.Hint": "The percentage of remaining HP at which a -10% penalty to skills is applied",
+  "UA.Settings.SecondWoundPenalty.Name": "Second wound treshold (%)",
+  "UA.Settings.SecondWoundPenalty.Hint": "The percentage of remaining HP at which a -20% penalty to skills is applied."
 }

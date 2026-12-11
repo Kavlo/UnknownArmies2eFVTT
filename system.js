@@ -22,6 +22,8 @@ import { activateMainTab } from "./Tabs/MainTab.js";
 import { activateItemTab,
 		 initCaliberAutocomplete } from "./Tabs/ItemTab.js";
 
+import { UASettings } from "./BaseMechanics/UASettings.js";
+
 //Потом убрать надо
 import { createRollContext } from "./BaseMechanics/Roll.js"
 import { InitiativeRoll } from "./dialog-boxes/InitiativeRollDialog.js";
@@ -101,6 +103,8 @@ class MySystemActorSheet extends ActorSheet {
 											this.actor.system.MainCharacteristics.mind +
 											this.actor.system.MainCharacteristics.soul;
 		data.SkillSummary = SkillsSumm;
+
+		data.HomeBrewRules = UASettings.HomeBrewRule;
 
 		return data;
 	}
@@ -187,7 +191,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 
     await actor.createEmbeddedDocuments("Item", [
         {
-			name: "Атлетика",
+			name: game.i18n.localize("UA.Skills.Athletic"),
 			type: "skill",
 			system: {
 				characteristics: "body",
@@ -198,7 +202,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
         {
-			name: "Драка",
+			name: game.i18n.localize("UA.Skills.Fight"),
 			type: "skill",
 			system: {
 				characteristics: "body",
@@ -209,7 +213,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Увороты",
+			name: game.i18n.localize("UA.Skills.Dodge"),
 			type: "skill",
 			system: {
 				characteristics: "speed",
@@ -220,7 +224,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Вождение",
+			name: game.i18n.localize("UA.Skills.Drive"),
 			type: "skill",
 			system: {
 				characteristics: "speed",
@@ -231,7 +235,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Инициатива",
+			name: game.i18n.localize("UA.Skills.Initiative"),
 			type: "skill",
 			system: {
 				characteristics: "speed",
@@ -242,7 +246,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Общее образование",
+			name: game.i18n.localize("UA.Skills.Education"),
 			type: "skill",
 			system: {
 				characteristics: "mind",
@@ -253,7 +257,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Внимание",
+			name: game.i18n.localize("UA.Skills.Notice"),
 			type: "skill",
 			system: {
 				characteristics: "mind",
@@ -264,7 +268,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Скрытность",
+			name: game.i18n.localize("UA.Skills.Conceal"),
 			type: "skill",
 			system: {
 				characteristics: "mind",
@@ -275,7 +279,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Харизма",
+			name: game.i18n.localize("UA.Skills.Charm"),
 			type: "skill",
 			system: {
 				characteristics: "soul",
@@ -286,7 +290,7 @@ Hooks.on("createActor", async (actor, options, userId) => {
 	]);
 	await actor.createEmbeddedDocuments("Item", [
 		{
-			name: "Ложъ",
+			name: game.i18n.localize("UA.Skills.Lying"),
 			type: "skill",
 			system: {
 				characteristics: "soul",
@@ -395,9 +399,9 @@ Hooks.once("ready", () => {
 
 					console.log("Показываем окно выбора");
 
-					const sasa = await ChooseDialog("Ловить лицом урон или нет?",
-										"Продолжать уворачиваться",
-										"Хочу что-то другое сделать");
+					const sasa = await ChooseDialog(game.i18n.localize("UA.MainTab.DodgeTitle"),
+										game.i18n.localize("UA.MainTab.DodgeFirstCh"),
+										game.i18n.localize("UA.MainTab.DodgeSecondCh"));
 
 					console.log("Ну наворотили", sasa);
 
@@ -739,8 +743,8 @@ Hooks.once("init", () => {
         // ОБА ПРОВАЛЬНЫЕ
         // МЕНЬШЕЕ ЧИСЛО ХОДИТ РАНЬШЕ
         // ========================================
-
-        return initA - initB;
+		if (UASettings.HomeBrewRule) return initA - initB;
+		else return initB - initA;
     };
 });
 
@@ -766,4 +770,44 @@ Hooks.on("getSceneControlButtons", controls => {
 
 Hooks.once("init", () => {
     Handlebars.registerHelper("eq", (a, b) => a === b);
+});
+
+Hooks.once("init", () => {
+    game.settings.register("unknownarmies2e", "HomeBrewRule", {
+        name: "UA.Settings.HomeBrewRule.Name",
+        hint: "UA.Settings.HomeBrewRule.Hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
+        requiresReload: true
+    });
+	game.settings.register("unknownarmies2e", "FirstWoundPenalty", {
+        name: "UA.Settings.FirstWoundPenalty.Name",
+        hint: "UA.Settings.FirstWoundPenalty.Hint",
+        scope: "world",
+        config: true,
+        type: Number,
+		range: {
+			min: 67,     // нижняя граница
+			max: 75,    // верхняя граница
+			step: 1     // шаг
+		},
+		default: 67,
+        requiresReload: true
+    });
+	game.settings.register("unknownarmies2e", "SecondWoundPenalty", {
+        name: "UA.Settings.SecondWoundPenalty.Name",
+        hint: "UA.Settings.SecondWoundPenalty.Hint",
+        scope: "world",
+        config: true,
+        type: Number,
+		range: {
+			min: 25,     // нижняя граница
+			max: 33,    // верхняя граница
+			step: 1     // шаг
+		},
+		default: 33,
+        requiresReload: true
+    });
 });

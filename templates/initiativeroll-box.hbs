@@ -1,6 +1,6 @@
 ﻿<div class = "initiativeroll-box">
     <div style="display: flex; flex-direction: column; gap: 1px;">
-        <label for="my-text">Your destiny chances</label>
+		<label for="my-text">{{localize "UA.Roll.BarTitle"}}</label>
         <div style="display:flex; font-size:12px; text-align:right;">
             <div style="width:1%;">1</div>
             <div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
@@ -20,10 +20,10 @@
         </div>
 
         <div style="display:flex; font-size:12px; text-align:center;">
-            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
-            <div class="success-bar" style="width:{{success}}%;">Great</div>
-            <div class="partial-bar" style="width:{{partial}}%;">Maybe</div>
-            <div style="width:{{fail}}%;">Fail</div>
+            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">{{localize "UA.Roll.Fail"}}</div>    
+            <div class="success-bar" style="width:{{success}}%;">{{localize "UA.Roll.Great"}}</div>
+            <div class="partial-bar" style="width:{{partial}}%;">{{localize "UA.Roll.Maybe"}}</div>
+            <div style="width:{{fail}}%;">{{localize "UA.Roll.Fail"}}</div>
         </div>
 
 		<section class="BuffDebuffRow">
@@ -32,13 +32,13 @@
 			</div>
 
 			<div class="shiftColoumn">
-				<label>Сдвиг</label>
+				<label>{{localize "UA.Roll.Shift"}}</label>
 				<input type="number" name="shifty" value="{{shift}}"/>
 			</div>
 
 			<div class="difficultyColoumn">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-takeskillinitiative" />Ин. по скилу = {{SkillVal}}
+					<input type="checkbox" id="toggle-takeskillinitiative" />{{localize "UA.InitiativeRoll.button" Initiative=SkillVal}}
 				</label>
 			</div>
 		</section>
@@ -52,7 +52,7 @@
 			
 			<div class="handthrow">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+					<input type="checkbox" id="toggle-handroll"/>{{localize "UA.Roll.HandRoll"}}
 				</label>
 				<input type="number" name="handrolly" value="{{handroll}}"/>
 			</div>

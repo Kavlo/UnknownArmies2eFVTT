@@ -1,6 +1,6 @@
 ﻿<div class = "skillroll-box">
     <div style="display: flex; flex-direction: column; gap: 1px;">
-        <label for="my-text">Your destiny chances</label>
+		<label for="my-text">{{localize "UA.Roll.BarTitle"}}</label>
         <div style="display:flex; font-size:12px; text-align:right;">
             <div style="width:1%;">1</div>
             <div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
@@ -20,25 +20,25 @@
         </div>
 
         <div style="display:flex; font-size:12px; text-align:center;">
-            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
-            <div class="success-bar" style="width:{{success}}%;">Great</div>
-            <div class="partial-bar" style="width:{{partial}}%;">Maybe</div>
-            <div style="width:{{fail}}%;">Fail</div>
+            <div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">{{localize "UA.Roll.Fail"}}</div>    
+            <div class="success-bar" style="width:{{success}}%;">{{localize "UA.Roll.Great"}}</div>
+            <div class="partial-bar" style="width:{{partial}}%;">{{localize "UA.Roll.Maybe"}}</div>
+            <div style="width:{{fail}}%;">{{localize "UA.Roll.Fail"}}</div>
         </div>
 
 		<label style="display:flex; align-items:center; gap:5px;">
-			Тип проверки:
+			{{localize "UA.Roll.DifficultType.Base"}}:
 		</label>
 
 		<section class="rolltypecheck">
 			<label style="display:flex; align-items:center; gap:5px;">
-				<input type="checkbox" id="toggle-minor"/>Незначительная
+				<input type="checkbox" id="toggle-minor"/>{{localize "UA.Roll.DifficultType.Minor"}}
 			</label>
 			<label style="display:flex; align-items:center; gap:5px;">
-				<input type="checkbox" id="toggle-significant" checked="checked"/>Значимая
+				<input type="checkbox" id="toggle-significant" checked="checked"/>{{localize "UA.Roll.DifficultType.Significant"}}
 			</label>
 			<label style="display:flex; align-items:center; gap:5px;">
-				<input type="checkbox" id="toggle-major"/>Стрессовая
+				<input type="checkbox" id="toggle-major"/>{{localize "UA.Roll.DifficultType.Major"}}
 			</label>
 		</section>
 
@@ -48,12 +48,12 @@
 			</div>
 
 			<div class="shiftColoumn">
-				<label>Сдвиг</label>
+				<label>{{localize "UA.Roll.Shift"}}</label>
 				<input type="number" name="shifty" value="{{shift}}"/>
 			</div>
 
 			<div class="difficultyColoumn">
-				<label>Сложность</label>
+				<label>{{localize "UA.Roll.Difficult"}}</label>
 				<input type="number" name="difficulty" value="{{difficult}}"/>
 			</div>
 		</section>
@@ -61,13 +61,13 @@
 		<section class="OtherFunc">
 			<div class="passionstate">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-passion"/>Отдался страсти
+					<input type="checkbox" id="toggle-passion"/>{{localize "UA.Roll.PassionCheck"}}
 				</label>
 			</div>
 			
 			<div class="handthrow">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+					<input type="checkbox" id="toggle-handroll"/>{{localize "UA.Roll.HandRoll"}}
 				</label>
 				<input type="number" name="handrolly" value="{{handroll}}"/>
 			</div>

@@ -10,7 +10,7 @@ export async function ObsessionBoxDialog(DiceVal) {
 
     return new Promise((resolve) => {
         new Dialog({
-            title: "Choose dice",
+            title: game.i18n.localize("UA.ObsessionW"),
             content: content,
             buttons: {
                 firstChoice: {

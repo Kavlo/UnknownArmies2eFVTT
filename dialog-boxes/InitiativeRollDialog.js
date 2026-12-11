@@ -1,4 +1,4 @@
-﻿import { RollPrep,
+import { RollPrep,
          MakeDecision } from "../BaseMechanics/Roll.js";
 import { recalc, 
          ShowHideDifficult,
@@ -33,7 +33,7 @@ export async function InitiativeRoll(ctx){
         const buttons = CreateButtons(ctx, resolve);
 
         new Dialog({
-            title: "Судьба",
+            title: game.i18n.localize("UA.SkillRoll.title"),
             content: content,
             buttons: buttons,
             default: "ready",

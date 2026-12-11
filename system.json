@@ -2,7 +2,7 @@
   "id": "unknownarmies2e",
   "title": "Unknown Armies 2e",
   "description": "An occult game about broken people conspiring to fix the world.",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "compatibility": {
     "minimum": 12.331,
     "verified": "12.331"
@@ -27,9 +27,9 @@
     }
   ],
   "socket": true,
-  "url": "",
-  "manifest": "",
-  "download": "",
+  "url": "https://github.com/Kavlo/UnknownArmies2eFVTT",
+  "manifest": "https://github.com/Kavlo/UnknownArmies2eFVTT/main/system.json",
+  "download": "https://github.com/Kavlo/UnknownArmies2eFVTT/releases/latest/download/UA2eFVTT",
   "bugs": "",
   "scripts": [],
   "styles": [ "system.css", "styles/FightRollBox.css" ],

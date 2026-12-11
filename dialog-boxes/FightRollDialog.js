@@ -27,23 +27,23 @@ export async function FightRoll(ctx){
     const EnemyActiveEffects = CollectEffects(targetToken);
     if ((MyActiveEffects === null) || (EnemyActiveEffects === null)) {
         game.user.updateTokenTargets([]);
-        ui.notifications.error("Вы или ваш противник вне боя. Вне боя сражатсья нельзяя, начните бой или сделайте что-то ещё");
+        ui.notifications.error(game.i18n.localize("UA.FightRollD.FightCheck"));
         return
     }
 
     console.log("Перебор эффектов", MyActiveEffects, EnemyActiveEffects)
 
     for (let i = 0; i < MyActiveEffects.length; i++){
-        if(MyActiveEffects[i].name == "Подавление") ctx.deBuffs = Number(ctx.deBuffs) + Number(MyActiveEffects[i].value);
-        if(MyActiveEffects[i].name == "Концентрация") { 
+        if(MyActiveEffects[i].name == game.i18n.localize("UA.StatusEffects.Suppression")) ctx.deBuffs = Number(ctx.deBuffs) + Number(MyActiveEffects[i].value);
+        if(MyActiveEffects[i].name == game.i18n.localize("UA.StatusEffects.Concentration")) { 
             if(MyActiveEffects[i].tokenId == targetToken.id) ctx.Buffs = Number(ctx.Buffs) + Number(MyActiveEffects[i].value);
             else MyActiveEffects[i] = [];
         }
     }
 
     for (let i = 0; i < EnemyActiveEffects.length; i++){
-        if(EnemyActiveEffects[i].name == "Концентрация") ctx.Buffs = Number(ctx.Buffs) + Number(EnemyActiveEffects[i].value);
-        if(EnemyActiveEffects[i].name == "Укрытие") ctx.deBuffs = Number(ctx.deBuffs) + Number(EnemyActiveEffects[i].value);
+        if(EnemyActiveEffects[i].name == game.i18n.localize("UA.StatusEffects.Concentration")) ctx.Buffs = Number(ctx.Buffs) + Number(EnemyActiveEffects[i].value);
+        if(EnemyActiveEffects[i].name == game.i18n.localize("UA.StatusEffects.Cover")) ctx.deBuffs = Number(ctx.deBuffs) + Number(EnemyActiveEffects[i].value);
     }
 
     console.log("Баффы и дебаффы", ctx.deBuffs, ctx.Buffs)
@@ -77,7 +77,7 @@ export async function FightRoll(ctx){
     const buttons = CreateButtons(targetToken, ctx);
 
     const dialog = new Dialog({
-        title: "Судьба",
+        title: game.i18n.localize("UA.SkillRoll.title"),
         content: content,
         buttons: buttons,
         classes: ["FightDialog"],
@@ -117,7 +117,7 @@ async function handleFightRollSubmit(html, targetToken, ctx){
         ((ctx.actor.system.equipedWeapon.gun == "") || 
         (ctx.actor.items.get(ctx.actor.system.equipedWeapon.gun).system.magazineCurrent == 0)) ||
         (ctx.actor.items.get(ctx.actor.system.equipedWeapon.gun).flags.unknownarmies2e.magazineChosen == null)){
-            const message = "Нельзя стрелять без патронов или оружия или магазина в оружии";
+            const message = game.i18n.localize("UA.FightRollD.AmmunitionCheck");
             await Error(roll, ctx, message);
             return
     }
@@ -190,7 +190,7 @@ async function handleFightRollSubmit(html, targetToken, ctx){
         const CurrentWeapon = ctx.actor.items.get(ctx.actor.system.equipedWeapon.gun);
         const WeaponType = CurrentWeapon.system.type
         if ((WeaponType == "")||(WeaponType == "handle")) {
-            const message = "Не выбран тип перезарядки оружия или оно не предназначено для этого";
+            const message = game.i18n.localize("UA.FightRollD.SuppressiveFire.GunTypeCheck");
             await Error(roll, ctx, message);
             return
         }
@@ -199,7 +199,7 @@ async function handleFightRollSubmit(html, targetToken, ctx){
         console.log("Количество пуль на подавление", SuppressionBullets);
         if ((SuppressionBullets < 4)||(SuppressionBullets>CurrentWeapon.system.magazineCurrent))
         {
-            const message = "Слишком мало пуль для огня на подавление";
+            const message = game.i18n.localize("UA.FightRollD.SuppressiveFire.BulletsCheck");
             await Error(roll, ctx, message);
             return
         }
@@ -215,7 +215,7 @@ async function handleFightRollSubmit(html, targetToken, ctx){
             flavor: `
                 <div>
                     <b>${ctx.item.name}</b><br>
-                    <b>Заградительный огонь</b><br>
+                    <b>${game.i18n.localize("UA.FightRollD.SuppressiveFire.Message")}</b><br>
                     ${DiceVal} → ${Result.resultType}
                 </div>
             `,
@@ -299,7 +299,7 @@ async function handleFightRollSubmit(html, targetToken, ctx){
             flavor: `
                 <div>
                     <b>${ctx.item.name}</b><br>
-                    <b>Финтуем</b><br>
+                    <b>${game.i18n.localize("UA.FightRollD.Dodge.Message")}</b><br>
                     ${DiceVal} → ${Result.resultType}
                 </div>
             `,
@@ -655,9 +655,9 @@ async function TargetSuppressiveFire(targetToken, SuppressionPower) {
             );
         }
 
-        const Choose = await ChooseDialog("Кого ещё обстрелять?",
-                                                "Выбрать цель",
-                                                "Цели кончились");
+        const Choose = await ChooseDialog(game.i18n.localize("UA.FightRollD.SuppressiveFireW.title"),
+                                                game.i18n.localize("UA.FightRollD.SuppressiveFireW.FirstCh"),
+                                                game.i18n.localize("UA.FightRollD.SuppressiveFireW.SecondCh"));
         ChooseTargets = Choose.value;
 
         if (ChooseTargets == true){

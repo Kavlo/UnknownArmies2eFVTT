@@ -1,4 +1,4 @@
-﻿import { RollPrep,
+import { RollPrep,
          MakeDecision } from "../BaseMechanics/Roll.js";
 import { recalc, 
          ShowHideDifficult,
@@ -38,7 +38,7 @@ export async function DodgeRoll(ctx, DefenceInf){
         const buttons = CreateButtons(ctx, DefenceInf, resolve);
 
         new Dialog({
-            title: "Судьба",
+            title: game.i18n.localize("UA.SkillRoll.title"),
             content: content,
             buttons: buttons,
             default: "ready",

@@ -1,4 +1,4 @@
-﻿import { DamageActor,
+import { DamageActor,
          ApplyHealDamage,
          HPratio,
          SelectTarget,
@@ -9,7 +9,7 @@ import { manageEffects } from "../BaseMechanics/StatusEffects.js";
 export async function GMCommandDialog() {
 
     new Dialog({
-        title: "Судьба",
+        title: game.i18n.localize("UA.GMComm.title"),
         content: "<p>Выберите команду:</p>",
 
         buttons: {

@@ -1,4 +1,4 @@
-﻿import { RollPrep,
+import { RollPrep,
          MakeDecision } from "../BaseMechanics/Roll.js";
 import { HealActor,
          MeleeDamage,
@@ -6,6 +6,7 @@ import { HealActor,
          SelectTarget } from "../BaseMechanics/DamageControl.js";
 import { recalc, 
          ShowHideDifficult } from "../BaseMechanics/RollWindowChange.js";
+import { UASettings } from "../BaseMechanics/UASettings.js";
 
 export async function HealRoll(ctx){
 
@@ -14,7 +15,6 @@ export async function HealRoll(ctx){
     
     const targetToken = await SelectTarget();
     if (!targetToken) {
-        //console.log("Выбор цели отменён");
         return;
     }
 
@@ -37,14 +37,15 @@ export async function HealRoll(ctx){
             b1: ctx.b1,
             b2: ctx.b2,
             ShiftLabel,
-            InjuriItems
+            InjuriItems,
+            HomeBrewRules: UASettings.HomeBrewRule
         }
     );
 
     const buttons = CreateButtons(targetToken, ctx);
 
     new Dialog({
-        title: "Судьба",
+        title: game.i18n.localize("UA.SkillRoll.title"),
         content: content,
         buttons: buttons,
         default: "ready",
@@ -88,7 +89,7 @@ async function handleHealRollSubmit(html, targetToken, ctx){
 
     const itemId = html.find('#HealInjurySelect').val();
     if((itemId == "") || (itemId == undefined)){
-        ui.notifications.error("Не выбрано ранение или такого ранения не существует");
+        ui.notifications.error(game.i18n.localize("UA.HealRollD.InjuryCheck"));
         console.log("Не найденный item: ", itemId);
         return
     } 

@@ -20,7 +20,7 @@
   "UA.StressTrack.Hardened": "Загрубевшие",
   "UA.StressTrack.Failed": "Сорванные",
   "UA.Main.Note2": "*Ты СОЦИОПАТ если имеется 10 огрубевших меток в двух и более шкалах, или общая сумма огрубевших меток равна 35 или более.",
-  "UA.Main.Note3": "*Социопат не использует свои страсти, и не может использовать навык инкарнации.",
+  "UA.Main.Note3": "Социопат не использует свои страсти, и не может использовать навык инкарнации.",
   "UA.Skills.Body": "Тело",
   "UA.Skills.Speed": "Скорость",
   "UA.Skills.Mind": "Разум",
@@ -64,6 +64,7 @@
   "UA.Artifact.Name": "Название",
   "UA.Artifact.Power": "Мощь",
   "UA.Artifact.Charges": "Заряды",
+  "UA.Artifact.Button": "Добавить артефакт",
   "UA.Inventory.Title": "Инвентарь",
   "UA.Inventory.OnYou": "На тебе",
   "UA.Inventory.InOtherOlace": "Где-либо ещё",
@@ -80,12 +81,14 @@
   "UA.Injuries.WoundSignificant": "Тяжесть: Значимая",
 
   "UA.Tabs.Magic": "М'АГИЯ",
+  "UA.Magic.Title": "Что-то о магии",
 
   "UA.Tabs.Biography": "БИОГРАФИЯ",
   "UA.Biography.Personality": "Описание вашей личности",
   "UA.Biography.MagickEvent": "Событие познокомившее вас с магическим андеграундом",
   "UA.Biography.Notes": "Заметки",
 
+  "UA.Roll.BarTitle": "Ваши шансы",
   "UA.Roll.Great": "Успех",
   "UA.Roll.Maybe": "Сомнительно но",
   "UA.Roll.Fail": "Провал",
@@ -93,7 +96,7 @@
   "UA.Roll.Difficult": "Сложность",
   "UA.Roll.PassionCheck": "Поддаться страсти",
   "UA.Roll.HandRoll": "Ручной бросок",
-  "UA.Roll.DifficultType": "Тип проверки",
+  "UA.Roll.DifficultType.Base": "Тип проверки",
   "UA.Roll.DifficultType.Minor": "Незначительная",
   "UA.Roll.DifficultType.Significant": "Значимая",
   "UA.Roll.DifficultType.Major": "Стрессовая",
@@ -168,7 +171,12 @@
 
   "UA.HealRollD.InjuryCheck": "Не выбрано ранение или такого ранения не существует",
 
-  "UA.ObsessionD.title": "Выбери значение",
+  "UA.GMComm.title": "Команды ГМА",
 
-  "UA.GMComm.title": "Команды ГМА"
+  "UA.Settings.HomeBrewRule.Name": "Правила гомобрюквы",
+  "UA.Settings.HomeBrewRule.Hint": "Активировать правила, сделанные разработчиком для своей игры, которые дополняют правила редакции",
+  "UA.Settings.FirstWoundPenalty.Name": "Предел первого штрафа за ранение (%)",
+  "UA.Settings.FirstWoundPenalty.Hint": "Процент оставшегося числа хп когда появляется штраф к навыкам в -10%",
+  "UA.Settings.SecondWoundPenalty.Name": "Предел второго штрафа за ранение (%)",
+  "UA.Settings.SecondWoundPenalty.Hint": "Процент оставшегося числа хп когда появляется штраф к навыкав в -20%"
 }

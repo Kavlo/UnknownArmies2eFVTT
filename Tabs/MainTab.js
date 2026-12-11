@@ -1,4 +1,4 @@
-﻿import { SomethingRoll } from "../dialog-boxes/RollDialog.js";
+import { SomethingRoll } from "../dialog-boxes/RollDialog.js";
 import { HPratio } from "../BaseMechanics/DamageControl.js";
 
 export function activateMainTab(sheet, html) {
@@ -19,7 +19,7 @@ async function onHpConfirm(sheet, event) {
 	await actor.update({
 		"system.hp": NewHp
 	});
-	ui.notifications.info("Очки здоровья подтверждены");
+	ui.notifications.info(game.i18n.localize("UA.MainTab.UInotif1"));
 	HPratio(actor);
 }
 

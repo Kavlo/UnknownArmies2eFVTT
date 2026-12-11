@@ -154,7 +154,7 @@ async function onAddFirearmMagazine(sheet, event) {
 	const currentMagazines = gun.getFlag("unknownarmies2e", "magazinesInfo");
 	let MagQuant = gun.getFlag("unknownarmies2e", "magazinesQuant");
 	if ((gun.system.caliber === "")||(gun.system.type === "")||(gun.system.magazineCurrent == 0)||(gun.system.magazineMax == 0)||(gun.system.damage == 0)) {
-		ui.notifications.error("Введите все параметры оружия");
+		ui.notifications.error(game.i18n.localize("UA.ItemTab.UInotif1"));
 	}
 	else {
 		let newMag;
@@ -413,7 +413,7 @@ async function loadWeaponCaliberOptions() {
     );
 
     if (!response.ok) {
-        throw new Error("Не удалось загрузить WeaponCaliber.json");
+        throw new Error(game.i18n.localize("UA.MainTab.UInotif2"));
     }
 
     const data = await response.json();
@@ -436,7 +436,7 @@ export async function initCaliberAutocomplete(sheet, html) {
 		options = await loadWeaponCaliberOptions();
 	} catch (error) {
 		console.error("Ошибка загрузки калибров:", error);
-		ui.notifications.error("Не удалось загрузить список калибров");
+		ui.notifications.error(game.i18n.localize("UA.MainTab.UInotif3"));
 		return;
 	}
 

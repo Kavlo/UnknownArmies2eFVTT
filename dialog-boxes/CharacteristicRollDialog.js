@@ -32,7 +32,7 @@ export async function CharacteristicRoll(ctx){
     const buttons = CreateButtons(ctx);
 
     new Dialog({
-        title: "Судьба",
+        title: game.i18n.localize("UA.CHRoll.title"),
         content: content,
         buttons: buttons,
         default: "ready",

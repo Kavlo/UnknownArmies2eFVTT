@@ -1,3 +1,5 @@
+import { UASettings } from "./UASettings.js";
+
 export async function HealActor(TokenId, ItemId, HealDamage){
     
     if (game.user.isGM) {
@@ -107,7 +109,7 @@ async function ApplyDamage(TokenId, Damage, Part, Heaviness, InjuryStr){
     });
 
     let Injury = "";
-    if (InjuryStr == "") Injury = "впишите что-то";
+    if (InjuryStr == "") Injury = game.i18n.localize("UA.DamageControl.InjuryInf");
     else Injury = InjuryStr;
 
     await actor.createEmbeddedDocuments(
@@ -151,10 +153,14 @@ export function FireArmDamage(tens, units, GunLimit, GunDamage){
 
 export function SeverityOfDamage(hp, Damage) {
     let Heaviness = "";
+
     if (Damage <= (hp/10)) Heaviness = "Minor";
-    else if (((hp/10) < Damage)&&(Damage <= (hp/3))) Heaviness = "Moderate";
+    else if (UASettings.HomeBrewRule) {
+        if (((hp/10) < Damage)&&(Damage <= (hp/3))) Heaviness = "Moderate";
+        else Heaviness = "Significant";
+        return Heaviness;
+    }
     else Heaviness = "Significant";
-    return Heaviness;
 }
 
 export async function HPratio(actor) {
@@ -163,21 +169,21 @@ export async function HPratio(actor) {
     let Ratio = Math.floor(100 * currentHP/maxHP);
     await actor.update({"flags.unknownarmies2e.HPpercent": Ratio});
     
-    if (Ratio > 66) {
+    if (Ratio > UASettings.FirstWoundPenalty) {
         await actor.update({
             "flags.unknownarmies2e.healthy": true,
             "flags.unknownarmies2e.wounded": false,
             "flags.unknownarmies2e.needAmbulance": false
         });
     }
-    else if ((Ratio > 33) && (Ratio <= 66)) {
+    else if ((Ratio > UASettings.SecondWoundPenalty) && (Ratio <= UASettings.FirstWoundPenalty)) {
         await actor.update({
             "flags.unknownarmies2e.healthy": false,
             "flags.unknownarmies2e.wounded": true,
             "flags.unknownarmies2e.needAmbulance": false
         });
     }
-    else if (Ratio <= 33) {
+    else if (Ratio <= UASettings.SecondWoundPenalty) {
         await actor.update({
             "flags.unknownarmies2e.healthy": false,
             "flags.unknownarmies2e.wounded": false,
@@ -200,7 +206,7 @@ export async function SelectTarget(){
         game.mySystem.pendingTarget = null;
     }
 
-    ui.notifications.info("Выберете цель. Наведитесь мышкой и нажмите T (латинскую)");
+    ui.notifications.info(game.i18n.localize("UA.DamageControl.ChooseTarget"));
 
     return await new Promise((resolve) => {
 

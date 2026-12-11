@@ -1,6 +1,6 @@
 ﻿<div class = "fightroll-box">
 	<div>
-		<label for="my-text">Your destiny chances</label>
+		<label for="my-text">{{localize "UA.Roll.BarTitle"}}</label>
 		<div style="display:flex; font-size:12px; text-align:right;">
 			<div style="width:1%;">1</div>
 			<div class="difficulty-value" style="width:{{difficult}}%; visibility: hidden;">{{difficult}}</div>
@@ -18,30 +18,30 @@
 		</div>
 
 		<div style="display:flex; font-size:12px; text-align:center;">
-			<div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">Fail</div>    
-			<div class="success-bar" style="width:{{success}}%;">Great</div>
-			<div style="width:{{fail}}%;">Fail</div>
+			<div class="difficulty-bar" style="width:{{difficult}}%; visibility: hidden;">{{localize "UA.Roll.Fail"}}</div>    
+			<div class="success-bar" style="width:{{success}}%;">{{localize "UA.Roll.Great"}}</div>
+			<div style="width:{{fail}}%;">{{localize "UA.Roll.Fail"}}</div>
 		</div>
 		
 		<section class="BuffDebuffRow">
 			<div class="selectColoumn">
 				<select name="bodyPart" id="bodyPartSelect">
-					<option value="body">Тело</option>
-					<option value="head">Голова</option>
-					<option value="leftArm">Левая рука</option>
-					<option value="rightArm">Правая рука</option>
-					<option value="leftLeg">Левая нога</option>
-					<option value="rightLeg">Правая нога</option>
+					<option value="body">{{localize "UA.FightRoll.SelectBody"}}</option>
+					<option value="head">{{localize "UA.FightRoll.SelectHead"}}</option>
+					<option value="leftArm">{{localize "UA.FightRoll.SelectLeftArm"}}</option>
+					<option value="rightArm">{{localize "UA.FightRoll.SelectRightArm"}}</option>
+					<option value="leftLeg">{{localize "UA.FightRoll.SelectLeftLeg"}}</option>
+					<option value="rightLeg">{{localize "UA.FightRoll.SelectRightLeg"}}</option>
 				</select>
 			</div>
 			
 			<div class="shiftColoumn">
-				<label>Сдвиг</label>
+				<label>{{localize "UA.Roll.Shift"}}</label>
 				<input type="number" name="shifty" value="{{shift}}"/>
 			</div>
 
 			<div class="difficultyColoumn">
-				<label>Сложность</label>
+				<label>{{localize "UA.Roll.Difficult"}}</label>
 				<input type="number" name="difficulty" value="{{difficult}}"/>
 			</div>
 		</section>
@@ -49,14 +49,14 @@
 		<section class="FightFunc">
 			<div class="Feint">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-feint"/>Финт
+					<input type="checkbox" id="toggle-feint"/>{{localize "UA.FightRoll.FeintCheck"}}
 				</label>
 			</div>
 
 			<div class="Concentration">
-				<label>Концентрация</label>
+				<label>{{localize "UA.FightRoll.Concentration"}}</label>
 				<select name="ConcStrength" id="ChooseConcentration">
-					<option value=0>Нет</option>
+					<option value=0>{{localize "UA.FightRoll.ConcentrationSelect"}}</option>
 					<option value=10>+10</option>
 					<option value=20>+20</option>
 					<option value=30>+30</option>
@@ -66,7 +66,7 @@
 			<div class="SuppressiveFire">
 				<label style="display:flex; align-items:center; gap:5px;">
 					<input type="checkbox" id="toggle-suppressive"/>
-					<label>Подавление</label>
+					<label>{{localize "UA.FightRoll.Suppression"}}</label>
 					<input type="number" name="SuppressiveBullets" value="{{SupBullets}}"/>
 				</label>
 			</div>
@@ -75,13 +75,13 @@
 		<section class="OtherFunc">
 			<div class="passionstate">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-passion"/>Отдался страсти
+					<input type="checkbox" id="toggle-passion"/>{{localize "UA.Roll.PassionCheck"}}
 				</label>
 			</div>
 			
 			<div class="handthrow">
 				<label style="display:flex; align-items:center; gap:5px;">
-					<input type="checkbox" id="toggle-handroll"/>Ручной бросок
+					<input type="checkbox" id="toggle-handroll"/>{{localize "UA.Roll.HandRoll"}}
 				</label>
 				<input type="number" name="handrolly" value="{{handroll}}"/>
 			</div>
@@ -89,7 +89,7 @@
 
 		<section class="BuffDebuffInfo">
 			<div class="mybuffs">
-				<label>Мои бафы</label>
+				<label>{{localize "UA.FightRoll.MyBuffs"}}</label>
 				{{#each MyActiveEffects}}
 				<div>
 					{{name}}: {{value}}
@@ -98,7 +98,7 @@
 			</div>
 
 			<div class="enemybuffs">
-				<label>Его бафы</label>
+				<label>{{localize "UA.FightRoll.HisBuffs"}}</label>
 				{{#each EnemyActiveEffects}}
 				<div>
 					{{name}}: {{value}}
